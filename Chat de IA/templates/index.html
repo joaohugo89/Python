@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatBot com IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="terminal">
+  <div class="tab-bar">
+    <div id="tabs" class="tabs"></div>
+    <button id="btnNovaJanela" class="btn-nova" title="Nova janela (Ctrl+Shift+T)">+ nova janela</button>
+  </div>
+
+  <div id="chat" class="chat"></div>
+
+  <form id="form" class="input-bar" autocomplete="off">
+    <span id="prompt" class="prompt">joao@chatbot:~$</span>
+    <input id="input" type="text" placeholder="digite sua mensagem..." autofocus>
+    <span class="cursor"></span>
+  </form>
+</div>
+
+<script id="dados-iniciais" type="application/json">{{ conversas | tojson }}</script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
